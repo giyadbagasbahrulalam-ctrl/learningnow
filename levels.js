@@ -1,0 +1,40 @@
+/* ===== Loading level: emoji level sendiri ===== */
+(function(){
+const FC=l=>{const h=150-l*15;return{a:`hsl(${h} 95% 80%)`,b:`hsl(${h} 88% 60%)`,c:`hsl(${h} 70% 40%)`,d:`hsl(${h} 65% 17%)`}};
+const MSG=[['Pemanasan dulu ya…','Menyiapkan soal mudah…','Siap, mulai!'],['Santai saja…','Mengacak pertanyaan…','Hampir siap…'],['Tarik napas dulu…','Menyusun soal…','Ayo mulai!'],['Mulai serius ya…','Mengacak pertanyaan…','Fokus!'],['Mulai berkeringat…','Menyiapkan soal…','Semangat!'],['Hmm, ini lumayan sulit…','Mengacak pertanyaan…','Kamu pasti bisa!'],['Hati-hati, soal sulit!','Menyiapkan tantangan…','Tahan napas…'],['Jantung mulai berdebar…','Soal tantangan datang…','Siap-siap!'],['Aaa, ini level master!','Menghimpun soal pamungkas…','Jangan menyerah!'],['Level legenda… 🤯','Otak siap meledak…','Ayo buktikan!']];
+function body(l){
+ const k=FC(l),d=k.d,St=(w=4.5)=>`stroke="${d}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+ const ey=(x,y,r=5.5)=>`<g class="lve"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.3}" fill="${d}"/><circle cx="${x-1.7}" cy="${y-2.6}" r="${r*.34}" fill="#fff"/></g>`;
+ const ew=(x,y,rx,ry,pr)=>`<g class="lve"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${d}" stroke-width="3"/><circle class="lvp" cx="${x}" cy="${y+1}" r="${pr}" fill="${d}"/></g>`;
+ const drop=(x,y,dl=0)=>`<g transform="translate(${x} ${y})"><g class="lvd" style="animation-delay:${dl}s"><path d="M0-12q-7 11-7 16a7 7 0 0014 0q0-5-7-16z" fill="#8fdcff" stroke="#2b9fd8" stroke-width="1.6"/><ellipse cx="-2.6" cy="2" rx="1.6" ry="2.6" fill="#fff" opacity=".8"/></g></g>`;
+ const heart=(x,y,dl)=>`<g transform="translate(${x} ${y})"><g class="lvh" style="animation-delay:${dl}s"><path d="M0 6c-10-7-9-14-3-14c2 0 3 1 3 3c0-2 1-3 3-3c6 0 7 7-3 14z" fill="#ff5d8f"/></g></g>`;
+ const star=(x,y,dl,c='#fff6a8')=>`<g transform="translate(${x} ${y})"><path class="lvsp" style="animation-delay:${dl}s" d="M0-9l2.4 6.6L9 0l-6.6 2.4L0 9l-2.4-6.6L-9 0l6.6-2.4z" fill="${c}"/></g>`;
+ const cheek=(o=.5)=>`<ellipse cx="24" cy="74" rx="9" ry="5.5" fill="#ff6f8e" opacity="${o}"/><ellipse cx="96" cy="74" rx="9" ry="5.5" fill="#ff6f8e" opacity="${o}"/>`;
+ const brow=(a,b)=>`<path d="${a}" ${St(5)}/><path d="${b}" ${St(5)}/>`;
+ let f=`<circle cx="60" cy="60" r="50" fill="url(#lvg)"/><ellipse cx="42" cy="28" rx="22" ry="10" fill="#fff" opacity=".32" transform="rotate(-24 42 28)"/><path d="M16 78a50 50 0 0092 4" stroke="${k.c}" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>`;
+ const mc='<clipPath id="lvmc"><path d="M30 74h60q-3 28-30 32q-27-4-30-32z"/></clipPath>';
+ if(l==1)f+=mc+`<path d="M30 56q10-14 22 0M68 56q10-14 22 0" ${St(5.5)}/>${cheek(.55)}<g class="lvm"><path d="M30 74h60q-3 28-30 32q-27-4-30-32z" fill="#5c1020"/><g clip-path="url(#lvmc)"><rect x="28" y="70" width="64" height="12" fill="#fff"/><ellipse cx="60" cy="106" rx="16" ry="11" fill="#ff6b8a"/></g><path d="M30 74h60q-3 28-30 32q-27-4-30-32z" ${St(3.5)}/></g>`+star(104,22,0)+star(14,26,.5)+star(112,70,.9,'#fff')
+ if(l==2)f+=`<path d="M33 55q8-9 16 0M71 55q8-9 16 0" ${St(5)}/>${cheek(.7)}<path d="M38 76q22 20 44 0" ${St(5)}/>`+heart(104,24,0)+heart(14,30,.55)+heart(96,6,1.05)
+ if(l==3)f+=ey(42,54,5.5)+ey(78,54,5.5)+brow('M32 40q10-5 20-2','M68 38q10-3 20 2')+`<path d="M42 82q18 9 36 0" ${St(4.5)}/>${cheek(.28)}`
+ if(l==4)f+=ew(42,54,10.5,12,4.6)+ew(78,54,10.5,12,4.6)+brow('M30 38h22','M68 34q10-5 22 0')+`<path d="M44 86h32" ${St(4.5)}/><g class="lvth" fill="${d}"><circle cx="100" cy="14" r="3"/><circle cx="110" cy="6" r="4"/><circle cx="122" cy="-4" r="5"/></g>`
+ if(l==5)f+=ey(42,54,5.5)+ey(78,54,5.5)+brow('M30 42l20-8','M70 34l20 8')+`<g class="lvm"><path d="M34 78h52q-4 18-26 18t-26-18z" fill="#fff" stroke="${d}" stroke-width="4" stroke-linejoin="round"/><path d="M60 78v18M47 78v16M73 78v16" stroke="${d}" stroke-width="2" opacity=".6"/></g>`+drop(104,34,0)+drop(14,40,.6)
+ if(l==6)f+=ew(42,54,9.5,10.5,4)+ew(78,54,9.5,10.5,4)+brow('M30 42l20-8','M70 34l20 8')+`<rect x="32" y="76" width="56" height="20" rx="8" fill="#fff" stroke="${d}" stroke-width="4"/><path d="M42 76v20M51 76v20M60 76v20M69 76v20M78 76v20M32 86h56" stroke="${d}" stroke-width="2" opacity=".65"/>`+drop(104,34,0)+drop(14,44,.55)
+ if(l==7)f+=ew(42,52,11.5,13.5,4)+ew(78,52,11.5,13.5,4)+brow('M28 38l22-12','M70 26l22 12')+`<path d="M42 94q18-20 36 0q-18-7-36 0z" fill="${d}" stroke="${d}" stroke-width="3" stroke-linejoin="round"/>`+drop(106,34,0)+drop(12,38,.4)+drop(98,64,.8)
+ if(l==8)f+=ew(42,50,12.5,15.5,3.6)+ew(78,50,12.5,15.5,3.6)+brow('M26 32l24-13','M70 19l24 13')+`<g class="lvm"><ellipse cx="60" cy="90" rx="13" ry="10" fill="#4a0e1a" stroke="${d}" stroke-width="3.5"/></g><circle cx="60" cy="60" r="50" fill="#7fb7ff" opacity=".16"/>`+drop(106,34,0)+drop(12,38,.35)+drop(100,66,.7)
+ if(l==9)f+=ew(40,48,14,18,3.4)+ew(80,48,14,18,3.4)+brow('M24 28q12-12 26-4','M70 24q14-8 26 4')+`<g class="lvj"><ellipse cx="60" cy="90" rx="17" ry="20" fill="#3a0a14" stroke="${d}" stroke-width="3.5"/><ellipse cx="60" cy="102" rx="11" ry="7" fill="#ff6b8a"/></g><circle cx="60" cy="60" r="50" fill="#7fb7ff" opacity=".24"/><g class="lvray" stroke="${d}" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M-6 32l-12-6M-8 58h-14M-6 84l-12 6M126 32l12-6M128 58h14M126 84l12 6"/></g>`+drop(108,30,0)+drop(8,34,.3)+drop(114,70,.6)
+ if(l==10)f+=`<g><circle cx="42" cy="52" r="13" fill="#fff" stroke="${d}" stroke-width="3"/><circle cx="78" cy="52" r="13" fill="#fff" stroke="${d}" stroke-width="3"/><path class="lvsp2" d="M42 52m0 0a2 2 0 114 0a5 5 0 11-10 0a8 8 0 1116 0a11 11 0 11-22 0" ${St(2.4)}/><path class="lvsp2" d="M78 52m0 0a2 2 0 114 0a5 5 0 11-10 0a8 8 0 1116 0a11 11 0 11-22 0" ${St(2.4)}/></g>`+brow('M26 32l24-13','M70 19l24 13')+`<g class="lvm"><ellipse cx="60" cy="90" rx="12" ry="13" fill="#3a0a14" stroke="${d}" stroke-width="3.5"/></g><g transform="translate(60 -6)"><g class="lvx"><path d="M0-30l7 18l16-12l-4 19l22-4l-15 14l16 10l-20 0l8 18l-17-10l-5 18l-8-17l-15 11l5-18l-19 2l14-13l-17-9l20-2l-6-19l15 12z" fill="#ff4d4d"/><path d="M0-22l5 13l12-8l-3 14l16-3l-11 10l12 8l-15-1l6 13l-13-8l-4 13l-6-12l-11 8l4-13l-14 1l10-10l-12-7l15-1l-5-14l11 8z" fill="#ff9f1c"/><circle r="9" fill="#ffe066"/></g></g>`+[[-30,-34],[34,-40],[-46,-6],[50,-8],[-8,-50],[14,-52]].map((p,i)=>`<g transform="translate(60 8)"><circle class="lvpt" style="--dx:${p[0]}px;--dy:${p[1]}px;animation-delay:${i*.14}s" r="${3+i%3}" fill="${i%2?'#ffd43b':'#ff7a3c'}"/></g>`).join('')
+ return f;
+}
+window.lvScene=function(L){const k=FC(L);
+ return`<div class="lvw lv${L}" style="--g:${k.b}"><div class="lvglow"></div><svg class="lvsvg" viewBox="-20 -40 160 190" width="190" height="226" aria-hidden="true"><defs><radialGradient id="lvg" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="${k.a}"/><stop offset=".65" stop-color="${k.b}"/><stop offset="1" stop-color="${k.c}"/></radialGradient></defs><ellipse class="lvsh" cx="60" cy="118" rx="40" ry="6" fill="#000" opacity=".25"/><circle class="lvring" cx="60" cy="60" r="62" fill="none" stroke="${k.a}" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".8"/><circle class="lvring r2" cx="60" cy="60" r="70" fill="none" stroke="${k.b}" stroke-width="1.8" stroke-dasharray="1 14" stroke-linecap="round" opacity=".6"/><g class="lvb">${body(L)}</g></svg><div class="lvt"><b>LEVEL ${L}</b><span>${LD[L-1]}</span></div></div>`};
+window.lvMsg=L=>MSG[L-1];
+const _st=start;start=function(L){window._lvl=L;return _st(L)};
+const _ld=load;
+load=function(cb){const L=window._lvl;window._lvl=null;if(!L)return _ld(cb);
+ const e=$('#ch'),p=$('#load p'),o=document.querySelector('#load .lb');if(o)o.remove();
+ e.className='';e.innerHTML=lvScene(L);const M=MSG[L-1];let n=0;p.textContent=M[0];
+ $('#load').insertAdjacentHTML('beforeend','<div class="lb"><i style="animation-duration:1.9s"></i></div>');
+ $('#load').classList.add('on');try{SFX.lv(L)}catch(x){}
+ const iv=setInterval(()=>{p.textContent=M[++n%M.length]},640);
+ setTimeout(()=>{clearInterval(iv);$('#load').classList.remove('on');try{SFX.ready()}catch(x){}cb()},1900)};
+})();

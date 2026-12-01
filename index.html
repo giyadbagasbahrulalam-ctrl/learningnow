@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎓%3C/text%3E%3C/svg%3E"><title>Learning Now</title><meta name="description" content="Belajar Matematika, Bahasa Inggris, Indonesia, dan Arab dengan kuis seru."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+
+<header>
+<div class="logo" onclick="home()"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M24 17c-3-2.2-7-2.8-11-2v18c4-.8 8-.2 11 2z" fill="#fff"/><path d="M24 17c3-2.2 7-2.8 11-2v18c-4-.8-8-.2-11 2z" fill="#dbe4ff"/><path d="M24 17v18" stroke="#8b5cf6" stroke-width="1.5"/><path d="M15.5 20.5c2-.3 4 0 6 .8M15.5 24.5c2-.3 4 0 6 .8" stroke="#4f7cff" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M36 6l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fde047"/><circle cx="10" cy="10" r="1.5" fill="#fff" opacity=".7"/></svg><span>Learning <span style="color:var(--ac)">Now</span></span></div>
+<input id="q" placeholder="Cari pelajaran, mis. matematika SD 3" oninput="home();renderGrid()" aria-label="Cari pelajaran"><button class="btn" onclick="cam()" title="Kamera soal">📷</button>
+<button class="btn" onclick="showBadges()" title="Lencana">🏅</button>
+<button class="btn p" id="ub" onclick="userBtn()">Masuk</button>
+</header>
+<div class="shell"><aside id="side"></aside><main>
+<section class="view on" id="home">
+<div class="pop"><h4>Populer minggu ini</h4><div class="row" id="pop"></div></div>
+<h1 class="ttl" id="ttl">Semua Pelajaran</h1><p class="tag">Belajar seru, naik level, jadi juara.</p>
+<div class="grid" id="grid"></div>
+<div class="about"><h2>Belajar Seru di Learning Now</h2><p>Latih Matematika, Bahasa Inggris, Bahasa Indonesia, dan Bahasa Arab dari TK sampai SMA/SMK lewat kuis bertingkat. Soal makin panjang dan menantang, termasuk soal cerita. Setiap jawaban yang salah dilengkapi penjelasan, dan soal yang sudah kamu jawab tidak diulang. Pilih pelajaran, naik dari level 1 sampai 10, dan kumpulkan lencana setiap kali meraih skor 10/10. Foto soalmu lewat kamera dan dapatkan jawabannya otomatis.</p></div>
+</section>
+<section class="view" id="levels"></section>
+<section class="view" id="quiz"></section>
+</main></div>
+<div id="modal"><div class="box" id="mb"></div></div>
+<div id="load"><div id="ch"></div><p>Memuat…</p></div>
+<script src="js/app.js"></script>
+
+
+<script src="js/weather.js"></script>
+
+<script src="js/animals.js"></script>
+
+
+
+<script src="js/sound.js"></script>
+<script src="js/levels.js"></script>
+
+
+<script src="js/effects.js"></script>
+
+<script src="js/extras.js"></script>
+
+
+<script src="js/versus.js"></script><script src="js/camera.js"></script>
+</body></html>
